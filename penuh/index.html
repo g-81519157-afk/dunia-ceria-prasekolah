@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dunia Ceria Prasekolah: Versi penuh</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(#7fd4ff,#c9f0ff 60%,#8fd86a 60.2%,#5fbf4a);color:#2b2140;font:17px/1.5 Nunito,system-ui,sans-serif;display:grid;place-items:center;padding:20px 16px}
+main{width:100%;max-width:520px;background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 8px 0 rgb(0 0 0/.12)}
+[hidden]{display:none!important}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 8px;color:#1e2a78}
+h1{font-size:32px}h2{font-size:22px;margin-top:28px}
+p{margin:0 0 14px}
+button,.btn{font:inherit;font-weight:800;min-height:48px;border:0;border-radius:16px;padding:10px 18px;cursor:pointer;background:#c9344f;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5}
+.lite{background:#eef1ff;color:#1e2a78}
+.w{width:100%;margin-bottom:10px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input[type=email]{flex:1 1 220px;font:inherit;min-height:48px;border:2px solid #b9c0e6;border-radius:14px;padding:8px 14px}
+ul{list-style:none;margin:14px 0 0;padding:0}
+li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #e3e6f5;padding:8px 0}
+li span{overflow-wrap:anywhere}
+li button{min-height:44px;flex:none}
+#msg{margin-top:14px;font-weight:700;color:#a3203a}#msg.ok{color:#1c6b34}
+:focus-visible{outline:4px solid #ff5fa2;outline-offset:2px}
+small{color:#5b5470}
+</style>
+</head>
+<body>
+<main>
+ <h1>Dunia Ceria Prasekolah</h1>
+ <p id="load">Sedang dibuka…</p>
+ <section id="out" hidden>
+  <p>Log masuk untuk membuka versi penuh.</p>
+  <button class="w" id="in">Log masuk dengan Google</button>
+  <a class="btn lite w" href="../">Cuba versi percubaan</a>
+ </section>
+ <section id="no" hidden>
+  <p>Akaun <b id="who"></b> belum dibenarkan. Beri alamat e-mel ini kepada cikgu untuk mendapatkan akses.</p>
+  <button class="w" id="again">Semak semula</button>
+  <button class="lite w x">Guna akaun lain</button>
+  <a class="btn lite w" href="../">Cuba versi percubaan</a>
+ </section>
+ <section id="adm" hidden>
+  <button class="w" id="open">Buka app versi penuh</button>
+  <h2>Pengguna yang dibenarkan</h2>
+  <form id="add"><input type="email" id="em" required placeholder="nama@gmail.com" aria-label="E-mel Google pengguna" autocapitalize="none" autocomplete="off"><button>Benarkan</button></form>
+  <ul id="list"></ul>
+  <h2>Fail app</h2>
+  <p id="ver"></p>
+  <input type="file" id="file" accept=".html,text/html" hidden>
+  <button class="lite w" id="up">Muat naik fail app</button>
+  <button class="lite w x">Log keluar</button>
+ </section>
+ <p id="msg" role="status"></p>
+</main>
+<script type="module">
+import cfg from './config.js';
+import * as F from './firebase.js';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const view=v=>{for(const i of ['load','out','no','adm'])$(i).hidden=i!==v};
+const say=(t,ok)=>{$('msg').textContent=t||'';$('msg').className=ok?'ok':''};
+const ralat=e=>{console.warn(e);say(/network|unavailable|offline|fetch/i.test(e.code+e.message)?'Tiada sambungan internet. Cuba lagi.':e.code==='permission-denied'?'Akses tidak dibenarkan.':'Ada masalah: '+(e.code||e.message))};
+if(!cfg){view('out');$('in').disabled=true;say('Versi penuh sedang disediakan.')}
+else{
+const app=F.initializeApp(cfg),auth=F.getAuth(app),db=F.getFirestore(app);
+if(cfg.uji){F.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080);window.uji={F,auth}}
+auth.languageCode='ms';
+const APP=F.doc(db,'kandungan','app');
+const buka=async()=>{const s=await F.getDoc(APP);if(!s.exists()){say('Fail app belum dimuat naik.');return false}
+ const h=s.data().html.replaceAll('img/emoji.webp','../img/emoji.webp').replace('</main>','<p class="note"><a href="./?akaun" style="color:inherit">Akaun dan log keluar</a></p></main>');
+ document.open();document.write(h);document.close();return true};
+const senarai=async()=>{const s=await F.getDocs(F.collection(db,'akses'));
+ $('list').replaceChildren(...s.docs.map(d=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('button');
+ t.textContent=d.id;b.textContent='Buang';b.className='lite';b.onclick=async()=>{if(!b.dataset.y){b.dataset.y=1;b.textContent='Sahkan buang';return}
+  b.disabled=true;try{await F.deleteDoc(d.ref);say(d.id+' sudah dibuang.',1);await senarai()}catch(e){b.disabled=false;ralat(e)}};
+ li.append(t,b);return li}));
+ if(!s.size){const li=document.createElement('li');li.textContent='Belum ada pengguna.';$('list').append(li)}};
+const versi=async()=>{const s=await F.getDoc(APP);$('open').disabled=!s.exists();$('ver').textContent=s.exists()?'Dikemas kini '+s.data().masa.toDate().toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'})+'.':'Belum dimuat naik.'};
+const semak=async()=>{const u=auth.currentUser;say();if(!u){view('out');return}
+ view('load');
+ try{await senarai();view('adm');await versi();return}catch(e){if(e.code!=='permission-denied'){view('out');ralat(e);return}}
+ try{const e=u.email.toLowerCase(),a=await F.getDoc(F.doc(db,'akses',e));
+  if(a.exists()&&!q.has('akaun')){if(await buka())return}
+  $('who').textContent=u.email;view('no');
+  if(a.exists()){$('no').firstElementChild.textContent='Log masuk sebagai '+u.email+'.';$('again').textContent='Buka app';$('again').onclick=()=>buka().catch(ralat)}
+ }catch(e){view('out');ralat(e)}};
+F.onAuthStateChanged(auth,semak);
+$('in').onclick=()=>{say();F.signInWithPopup(auth,new F.GoogleAuthProvider().setCustomParameters({prompt:'select_account'})).catch(e=>{if(/popup-closed|cancelled/.test(e.code))return;if(e.code==='auth/popup-blocked')return say('Tetingkap login disekat. Benarkan pop-up, kemudian cuba lagi.');ralat(e)})};
+$('again').onclick=semak;
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>F.signOut(auth).then(()=>location.replace('./')));
+$('open').onclick=()=>buka().catch(ralat);
+$('add').onsubmit=async ev=>{ev.preventDefault();const e=$('em').value.trim().toLowerCase();try{await F.setDoc(F.doc(db,'akses',e),{masa:F.serverTimestamp()});$('em').value='';say(e+' sudah dibenarkan.',1);await senarai()}catch(x){ralat(x)}};
+$('up').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const h=await f.text();$('file').value='';
+ if(!h.includes('<title>Dunia Ceria Prasekolah</title>')||!h.includes('</html>'))return say('Ini bukan fail app versi penuh.');
+ if(new Blob([h]).size>1e6)return say('Fail terlalu besar (had 1 MB).');
+ say('Sedang memuat naik…',1);try{await F.setDoc(APP,{html:h,masa:F.serverTimestamp()});say('Fail app sudah dimuat naik.',1);await versi()}catch(e){ralat(e)}};
+}
+</script>
+</body>
+</html>
