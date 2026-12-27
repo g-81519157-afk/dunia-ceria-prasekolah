@@ -52,7 +52,7 @@ small{color:#5b5470}
   <ul id="list"></ul>
   <h2>Fail app</h2>
   <p id="ver"></p>
-  <input type="file" id="file" accept=".html,text/html" hidden>
+  <input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
   <button class="lite w" id="up">Muat naik fail app</button>
   <button class="lite w x">Log keluar</button>
  </section>
@@ -73,6 +73,7 @@ auth.languageCode='ms';
 const APP=F.doc(db,'kandungan','app');
 const buka=async()=>{const s=await F.getDoc(APP);if(!s.exists()){say('Fail app belum dimuat naik.');return false}
  const h=s.data().html.replaceAll('img/emoji.webp','../img/emoji.webp').replace('</main>','<p class="note"><a href="./?akaun" style="color:inherit">Akaun dan log keluar</a></p></main>');
+ window.SUARA_MUAT=async k=>{const a=await F.getDoc(F.doc(db,'kandungan','suara-'+k));return a.exists()?JSON.parse(a.data().d):{}};
  document.open();document.write(h);document.close();return true};
 const senarai=async()=>{const s=await F.getDocs(F.collection(db,'akses'));
  $('list').replaceChildren(...s.docs.map(d=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('button');
@@ -96,10 +97,15 @@ document.querySelectorAll('.x').forEach(b=>b.onclick=()=>F.signOut(auth).then(()
 $('open').onclick=()=>buka().catch(ralat);
 $('add').onsubmit=async ev=>{ev.preventDefault();const e=$('em').value.trim().toLowerCase();try{await F.setDoc(F.doc(db,'akses',e),{masa:F.serverTimestamp()});$('em').value='';say(e+' sudah dibenarkan.',1);await senarai()}catch(x){ralat(x)}};
 $('up').onclick=()=>$('file').click();
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const h=await f.text();$('file').value='';
- if(!h.includes('<title>Dunia Ceria Prasekolah</title>')||!h.includes('</html>'))return say('Ini bukan fail app versi penuh.');
- if(new Blob([h]).size>1e6)return say('Fail terlalu besar (had 1 MB).');
- say('Sedang memuat naik…',1);try{await F.setDoc(APP,{html:h,masa:F.serverTimestamp()});say('Fail app sudah dimuat naik.',1);await versi()}catch(e){ralat(e)}};
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;$('file').value='';$('up').disabled=true;
+ try{let h=await f.text(),s=null;
+  if(h[0]==='{'){let j={};try{j=JSON.parse(h)}catch(e){}if(j.jenis!=='dunia-ceria-penuh')return say('Ini bukan fail app versi penuh.');h=j.html;s=j.suara}
+  if(!h.includes('<title>Dunia Ceria Prasekolah</title>')||!h.includes('</html>'))return say('Ini bukan fail app versi penuh.');
+  if(new Blob([h]).size>1e6)return say('Fail terlalu besar (had 1 MB).');
+  const ks=s?Object.keys(s):[];let n=0;say('Sedang memuat naik…',1);
+  for(const k of ks){await F.setDoc(F.doc(db,'kandungan','suara-'+k),{d:s[k]});say('Sedang memuat naik suara '+(++n)+' daripada '+ks.length+'. Jangan tutup halaman ini.',1)}
+  await F.setDoc(APP,{html:h,masa:F.serverTimestamp()});say(ks.length?'App dan '+ks.length+' fail suara sudah dimuat naik.':'Fail app sudah dimuat naik.',1);await versi()
+ }catch(e){ralat(e)}finally{$('up').disabled=false}};
 }
 </script>
 </body>
