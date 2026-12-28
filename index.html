@@ -281,6 +281,7 @@ main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 48p
 .tp.now{border-radius:50%;box-shadow:0 0 0 4px #ffbe0b}
 .qn{text-align:center;font-weight:800;margin:8px 0 0;color:var(--soft)}
 .card.kunci{filter:saturate(.45);opacity:.8}
+.toast{width:max-content;max-width:calc(100vw - 24px);text-align:center}.hub{margin:28px 0 8px;padding:18px 20px;border-radius:22px;background:#fff4cc;color:#2b2140;border:3px solid #ffbe0b;font-size:18px;text-align:center}.hub b{display:block;font:800 24px/1.2 "Baloo 2",sans-serif}.hub a,.glk a{color:#a8233f;font-weight:800;overflow-wrap:anywhere}
 .cuba{display:inline-block;margin-left:10px;padding:2px 12px;border-radius:99px;background:#ffd23f;color:#2b2140;font-size:16px;font-weight:800;vertical-align:middle}
 </style>
 </head>
@@ -311,6 +312,7 @@ main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 48p
  <div class="lead"><h2>Cuba 1 topik percuma</h2><span>Topik dan bidang lain ada dalam versi penuh</span></div>
  <div id="mula"></div>
  <div class="grid" id="grid"></div>
+ <p class="hub"><b>Mahu versi penuh?</b> Hubungi <a href="mailto:pintarbelajar2027@gmail.com?subject=Versi%20penuh%20Dunia%20Ceria%20Prasekolah">pintarbelajar2027@gmail.com</a></p>
  <p class="note">Disusun mengikut Dokumen Kurikulum Prasekolah 2026. Setiap topik ada 10 latihan. Markah disimpan dalam pelayar peranti ini.</p>
  <p class="note">Untuk guru: <button class="rst" id="reset">Set semula semua markah dan cubaan game</button></p>
 </main>
@@ -624,7 +626,7 @@ function goNext(){clearTimeout(cur.ta);cur.i++;cur.i<Q[cur.code].length?ask():en
 function end(){
  const n=cur.res.filter(r=>r===1).length;saveBest(cur.code,n);dropPos(cur.code);cur.over=true;dots();
  const msg=n>=9?'Tahniah, cemerlang!':n>=6?'Syabas, bagus!':'Bagus, cuba lagi ya!';
- $('qbody').innerHTML=`<div class="end"><h3>${msg}</h3><div class="stars">${cur.res.map(r=>STAR(r===1)).join('')}</div><p>Kamu dapat ${n} bintang daripada ${cur.res.length}.</p>${(()=>{const bb=B.find(x=>x.id===cur.b),k=bb.i.findIndex(x=>x[0]===cur.code),j=k>>1,c=chest(cur.b,j);if(c.t.length<2)return '<div class="eb">';if(c.ok&&c.left)return `<p class="glk">Peti Hadiah ${j+1} sudah terbuka!</p><div class="eb"><button class="gbtn" data-g="${cur.b}" data-j="${j}">Buka peti hadiah</button>`;return `<p class="glk">Topik lain dan peti hadiah ada dalam versi penuh.</p><div class="eb">`})()}<button id="again">Main lagi</button><button class="alt" id="qdone">Kembali</button></div></div>`;
+ $('qbody').innerHTML=`<div class="end"><h3>${msg}</h3><div class="stars">${cur.res.map(r=>STAR(r===1)).join('')}</div><p>Kamu dapat ${n} bintang daripada ${cur.res.length}.</p>${(()=>{const bb=B.find(x=>x.id===cur.b),k=bb.i.findIndex(x=>x[0]===cur.code),j=k>>1,c=chest(cur.b,j);if(c.t.length<2)return '<div class="eb">';if(c.ok&&c.left)return `<p class="glk">Peti Hadiah ${j+1} sudah terbuka!</p><div class="eb"><button class="gbtn" data-g="${cur.b}" data-j="${j}">Buka peti hadiah</button>`;return `<p class="glk">Topik lain dan peti hadiah ada dalam versi penuh. Jika mahu versi penuh, hubungi <a href="mailto:pintarbelajar2027@gmail.com?subject=Versi%20penuh%20Dunia%20Ceria%20Prasekolah">pintarbelajar2027@gmail.com</a>.</p><div class="eb">`})()}<button id="again">Main lagi</button><button class="alt" id="qdone">Kembali</button></div></div>`;
  tone([523,659,784,659,1047],.14);say(msg,'Kamu dapat '+n+' bintang.');cur.over=true;
 }
 function closeQ(){if(cur)clearTimeout(cur.ta);diam();clearTimeout(T2);stopG();cur=null;gm=null;$('quiz').hidden=true;document.body.style.overflow='';show()}
@@ -868,9 +870,9 @@ function show(){
  scrollTo(0,0);
  const nd=am&&am.m!=='mula'&&document.querySelector('.node.tuju');if(nd)scrollTo({top:nd.getBoundingClientRect().top+scrollY-innerHeight*.42,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
-const PENUH='Ini ada dalam versi penuh.';
+const PENUH='Ini ada dalam versi penuh. Hubungi pintarbelajar2027@gmail.com';
 let tt;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m===PENUH?6000:2600)}
 document.addEventListener('click',e=>{
  const c=e.target.closest('.card'),p=e.target.closest('.play,.node');
  const go=e.target.closest('[data-go]');if(go){pop(700);const k=go.dataset.go;history.pushState(null,'','#'+B.find(b=>b.i.some(x=>x[0]===k)).id);show();start(k);return}
