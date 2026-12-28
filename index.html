@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dunia Ceria Prasekolah (Percubaan)</title>
-<meta name="description" content="Versi percubaan app latihan dan permainan prasekolah: 1 topik Sosioemosi.">
+<meta name="description" content="Versi percubaan app latihan dan permainan prasekolah: semua topik Sosioemosi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -309,7 +309,7 @@ main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 48p
 </header>
 
 <main id="home">
- <div class="lead"><h2>Cuba 1 topik percuma</h2><span>Topik dan bidang lain ada dalam versi penuh</span></div>
+ <div class="lead"><h2>Main Sosioemosi secara percuma</h2><span>Bidang lain ada dalam versi penuh</span></div>
  <div id="mula"></div>
  <div class="grid" id="grid"></div>
  <p class="hub"><b>Mahu versi penuh?</b> Hubungi <a href="mailto:pintarbelajar2027@gmail.com?subject=Versi%20penuh%20Dunia%20Ceria%20Prasekolah">pintarbelajar2027@gmail.com</a></p>
@@ -324,7 +324,7 @@ main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 48p
   <div id="dart"></div>
  </div></div>
  <div class="gwrap" id="gslot"></div><div id="mapslot"></div>
- <main><h2 class="lh">Senarai aktiviti untuk guru</h2><p class="lhp">Topik pertama dibuka dalam versi percubaan ini. Murid mengikut peta di atas.</p><div class="acts" id="acts"></div></main>
+ <main><h2 class="lh">Senarai aktiviti untuk guru</h2><p class="lhp">Semua topik Sosioemosi dibuka dalam versi percubaan ini. Murid mengikut peta di atas.</p><div class="acts" id="acts"></div></main>
 </section>
 <section id="quiz" hidden aria-label="Latihan">
  <div class="qbar"><button class="ib" id="qx" aria-label="Tutup latihan"><svg viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4-1.8 1.8L4.4 12l9.2-9.2z"/></svg></button><h2 id="qtitle"></h2></div>
@@ -443,7 +443,84 @@ const Q={
 {q:'Adik tidak dibenarkan main gelongsor. Apa perasaan adik?',v:'🛝',o:['😢','😀','😴'],a:0},
 {q:'Ali dapat hadiah hari jadi. Apa perasaan Ali?',v:'🎁🎂',o:['😢','😀','😠'],a:1},
 {q:'Kawan ambil mainan Mei tanpa izin. Apa perasaan Mei?',v:'🧸',o:['😀','😴','😠'],a:2},
-{q:'Bunyi guruh sangat kuat. Apa perasaan adik?',v:'⛈️',o:['😨','😀','😋'],a:0}]
+{q:'Bunyi guruh sangat kuat. Apa perasaan adik?',v:'⛈️',o:['😨','😀','😋'],a:0}],
+'SE 1.2.2':[
+{q:'Hari pertama sekolah. Siti gembira jumpa kawan baharu, tetapi sedih berpisah dengan ibu. Siti rasa...',v:'🏫👩‍👧',o:['😀 dan 😢','😀 sahaja','😠 sahaja'],a:0},
+{q:'Mei gembira mahu ke rumah nenek, tetapi takut naik kapal terbang. Mei rasa...',v:'✈️',o:['😢 sahaja','😀 dan 😨','😴 sahaja'],a:1},
+{q:'Ali menang lumba lari, tetapi sedih kerana kawannya jatuh. Ali rasa...',v:'🏃🥇',o:['😠 dan 😴','😀 sahaja','😀 dan 😢'],a:2},
+{q:'Adik teruja dapat basikal baharu, tetapi takut jatuh. Adik rasa...',v:'🚲',o:['😀 dan 😨','😠 sahaja','😢 sahaja'],a:0},
+{q:'Kucing Siti sakit. Siti sedih, tetapi gembira doktor haiwan boleh merawatnya. Siti rasa...',v:'🐈',o:['😠 sahaja','😢 dan 😀','😴 sahaja'],a:1},
+{q:'Abang marah adik koyakkan bukunya, tetapi abang tetap sayang adik. Abang rasa...',v:'📖',o:['😠 dan 🥰','😀 sahaja','😨 sahaja'],a:0},
+{q:'Bolehkah kita rasa dua perasaan pada masa yang sama?',v:'😀😢',o:['Boleh','Tidak boleh'],a:0},
+{q:'Kawan baik pindah sekolah. Kamu sedih, tetapi gembira dia beri kad untukmu. Kamu rasa...',v:'💌',o:['😀 sahaja','😢 dan 😀','😠 sahaja'],a:1},
+{q:'Hari jadi Abu. Dia gembira, tetapi malu bila semua orang menyanyi untuknya. Abu rasa...',v:'🎂',o:['😢 sahaja','😠 sahaja','😀 dan 😳'],a:2},
+{q:'Bila perasaan kita bercampur-campur, apa elok kita buat?',v:'💬',o:['Cerita kepada cikgu atau ibu','Menangis seorang diri','Marah kawan'],a:0}],
+'SE 1.5.2':[
+{q:'Hari Raya Aidilfitri, kita bermaaf-maafan. Apa kita buat?',v:'🤝',o:['Bersalaman dan minta maaf','Bergaduh','Tidur sahaja'],a:0},
+{q:'Semasa Tahun Baru Cina, kanak-kanak biasanya dapat apa?',o:['🎃','🧧','⛄'],a:1},
+{q:'Semasa Deepavali, rumah dihias dengan pelita. Pilih pelita.',o:['🎄','🏮','🪔'],a:2},
+{q:'Semasa Krismas, pokok apa dihias?',o:['🎄','🌵','🌴'],a:0},
+{q:'Tanglung merah ini selalu dipasang semasa perayaan apa?',v:SZ('🏮',1.6),o:['Tahun Baru Cina','Hari Raya Aidilfitri','Krismas'],a:0},
+{q:'Ketupat dan rendang biasa dimakan semasa perayaan apa?',o:['Deepavali','Hari Raya Aidilfitri','Krismas'],a:1},
+{q:'Semasa perayaan, keluarga selalu...',v:'👨‍👩‍👧‍👦',o:['Bergaduh','Duduk seorang diri','Berkumpul dan makan bersama'],a:2},
+{q:'Kawan berlainan agama ajak kamu ke rumah terbukanya. Apa kamu buat?',v:'🏠',o:['Pergi dengan izin ibu bapa dan hormati tuan rumah','Ejek makanannya','Tidak mahu bercakap dengannya'],a:0},
+{q:'Kenapa ada banyak perayaan di Malaysia?',v:'🇲🇾',o:['Kerana kita suka cuti sahaja','Kerana kita ada pelbagai kaum dan agama','Tiada sebab'],a:1},
+{q:'Hari Gawai disambut oleh masyarakat di negeri mana?',v:'🌾',o:['Sarawak','Melaka','Perlis'],a:0}],
+'SE 1.5.3':[
+{q:'Mana satu permainan tradisional?',o:['Gasing','Permainan video','Robot kawalan jauh'],a:0},
+{q:'Wau boleh terbang tinggi kerana ada...',v:SZ('🪁',1.6),o:['Air','Angin','Api'],a:1},
+{q:'Congkak ada papan, lubang dan biji. Congkak ialah...',o:['Makanan','Pakaian','Permainan tradisional'],a:2},
+{q:'Baju kurung dan baju Melayu ialah pakaian tradisional masyarakat...',v:'👗',o:['Melayu','Cina','India'],a:0},
+{q:'Cheongsam ialah pakaian tradisional masyarakat...',v:'👘',o:['India','Cina','Melayu'],a:1},
+{q:'Sari ialah pakaian tradisional masyarakat...',v:'🥻',o:['Cina','Melayu','India'],a:2},
+{q:'Nasi lemak ialah...',v:'🍚🥚🥒',o:['Makanan tradisional','Permainan tradisional','Alat muzik'],a:0},
+{q:'Batik dibuat dengan melukis pada...',v:'🎨',o:['Kayu','Kain','Batu'],a:1},
+{q:'Sarung ketupat dianyam daripada...',v:'🌴',o:['Plastik','Kertas','Daun kelapa'],a:2},
+{q:'Kompang ialah alat muzik tradisional. Kompang dipukul dengan...',v:SZ('🥁',1.6),o:['Tangan','Kaki','Kepala'],a:0}],
+'SE 2.3.1':[
+{q:'Selepas bermain, mainan perlu...',v:'🧸🧩',o:['Disimpan di tempat asal','Dibiarkan bersepah','Dibuang'],a:0},
+{q:'Kucing kelihatan lapar. Apa kamu buat?',v:'🐈',o:['Tarik ekornya','Beri makanan','Kejar kucing itu'],a:1},
+{q:'Pokok bunga di rumah kering. Apa kamu buat?',v:'🌱',o:['Pijak pokok itu','Cabut pokok itu','Siram air'],a:2},
+{q:'Buku cerita koyak sedikit. Apa kamu buat?',v:'📖',o:['Tampal dengan pita pelekat','Koyakkan lagi','Buang buku itu'],a:0},
+{q:'Kamu nampak anak burung jatuh dari sarang. Apa kamu buat?',v:'🐦',o:['Ambil dan buat mainan','Beritahu orang dewasa','Baling batu'],a:1},
+{q:'Pensel warna kawan jatuh ke lantai. Apa kamu buat?',v:'🖍️',o:['Sorok pensel itu','Pijak pensel itu','Ambil dan pulangkan kepada kawan'],a:2},
+{q:'Mana satu perbuatan baik?',v:'🌳',o:['Menanam pokok','Memetik bunga di taman','Memijak semut'],a:0},
+{q:'Ikan dalam akuarium perlukan...',v:'🐠',o:['Dikeluarkan dari air','Air bersih dan makanan','Tiada apa-apa'],a:1},
+{q:'Beg sekolah kamu perlu...',v:'🎒',o:['Diseret di lantai','Dibaling','Dijaga dan dikemas'],a:2},
+{q:'Ada anak anjing basah kehujanan. Apa kamu buat?',v:'🐶🌧️',o:['Minta ibu bapa tolong lapkan','Biarkan sahaja','Ketawakan anjing itu'],a:0}],
+'SE 3.1.3':[
+{q:'Menara blok kamu runtuh. Apa kamu buat?',v:'🧱',o:['Cuba bina semula','Menangis dan berhenti','Tendang blok'],a:0},
+{q:'Kamu susah mengikat tali kasut. Apa kamu buat?',v:'👟',o:['Buang kasut','Cuba lagi perlahan-lahan','Marah-marah'],a:1},
+{q:'Puzzle ini susah. Apa kamu buat?',v:'🧩',o:['Koyakkan puzzle','Sorok puzzle','Cuba lagi atau minta bantuan'],a:2},
+{q:'Lukisan kamu tidak cantik. Apa kamu buat?',v:'🎨',o:['Lukis lagi dengan sabar','Koyakkan semua kertas','Tidak mahu melukis lagi'],a:0},
+{q:'Kamu jatuh semasa belajar naik basikal. Apa kamu buat?',v:'🚲',o:['Tidak mahu naik basikal lagi','Bangun dan cuba lagi dengan berhati-hati','Salahkan basikal'],a:1},
+{q:'Kawan kamu cuba berkali-kali. Apa elok kamu kata?',v:'🧒',o:['Kamu tak pandai','Berhenti sajalah','Bagus, teruskan!'],a:2},
+{q:'Bila sesuatu itu susah, apa kita kata kepada diri sendiri?',v:'💪',o:['Saya boleh cuba lagi!','Saya tak boleh langsung','Saya tak mahu'],a:0},
+{q:'Kali kedua, menara blok kamu lebih tinggi! Apa perasaan kamu?',v:E('🧱',1)+E('🧱',1)+E('🧱',1)+E('🧱',1),o:['😢','😀','😠'],a:1},
+{q:'Kamu tidak menang dalam permainan. Apa kamu buat?',v:'🏁',o:['Menangis kuat-kuat','Marah kawan yang menang','Tidak mengapa, cuba lagi lain kali'],a:2},
+{q:'Menara blok selalu runtuh. Apa boleh kita ubah?',v:'🧱',o:['Letak blok besar di bawah','Letak blok besar di atas','Bina sambil berlari'],a:0}],
+'SE 3.2.1, 3.3.1':[
+{q:'Kawan-kawan sedang main bola. Kamu mahu ikut. Apa kamu kata?',v:'⚽',o:['Boleh saya main sekali?','Bagi bola itu!','Tolak kawan'],a:0},
+{q:'Ramai kawan beratur untuk main buaian. Apa kamu buat?',v:'🧒🧒🧒',o:['Potong barisan','Tunggu giliran','Tolak kawan'],a:1},
+{q:'Kamu terlanggar kawan sampai dia jatuh. Apa kamu buat?',v:'🤕',o:['Lari','Ketawa','Minta maaf dan tolong kawan'],a:2},
+{q:'Ada kawan baharu yang tiada teman bermain. Apa kamu buat?',v:'🧒',o:['Ajak dia bermain bersama','Biarkan dia','Ejek dia'],a:0},
+{q:'Ada satu bola sahaja untuk ramai kawan. Apa patut kita buat?',v:'⚽',o:['Seorang ambil bola','Bergilir-gilir','Sorok bola'],a:1},
+{q:'Kamu terambil krayon kawan. Apa kamu kata?',v:'🖍️',o:['Saya punya!','Diam sahaja','Maafkan saya'],a:2},
+{q:'Kawan minta maaf kepada kamu. Apa kamu buat?',v:'🤝',o:['Maafkan kawan','Marah lagi','Tidak mahu berkawan'],a:0},
+{q:'Kamu kalah dalam permainan. Apa kamu buat?',v:'🏆',o:['Marah-marah','Ucap tahniah kepada pemenang','Rosakkan permainan'],a:1},
+{q:'Giliran kamu sudah habis. Apa kamu buat?',v:'🛝',o:['Main terus','Merajuk','Beri giliran kepada kawan'],a:2},
+{q:'Bermain bersama kawan buat kita rasa...',v:'🧒🧒',o:['😀','😠','😢'],a:0}],
+'SE 3.3.2':[
+{q:'Kamu jumpa cikgu waktu pagi. Apa kamu kata?',v:'🌅',o:['Selamat pagi, cikgu','Diam sahaja','Hoi!'],a:0},
+{q:'Kawan beri kamu kuih. Apa kamu kata?',v:'🍪',o:['Nak lagi!','Terima kasih','Tak sedap'],a:1},
+{q:'Kamu mahu masuk ke rumah orang. Apa kamu buat?',v:'🏠',o:['Terus masuk','Jerit kuat-kuat','Beri salam dan tunggu dijemput'],a:2},
+{q:'Kamu mahu pinjam pemadam kawan. Apa kamu kata?',v:'✏️',o:['Boleh saya pinjam?','Bagi sini!','Rampas sahaja'],a:0},
+{q:'Kamu nampak telefon cikgu di atas meja. Apa kamu buat?',v:'📱',o:['Ambil dan main','Jangan sentuh tanpa izin','Bawa balik ke rumah'],a:1},
+{q:'Kawan ucap terima kasih kepada kamu. Apa kamu balas?',v:'😊',o:['Pergi!','Diam sahaja','Sama-sama'],a:2},
+{q:'Kamu mahu lalu di depan orang dewasa. Apa kamu buat?',v:'🚶',o:['Tunduk dan kata tumpang lalu','Berlari laju','Tolak orang itu'],a:0},
+{q:'Kamu terjumpa duit di dalam kelas. Apa kamu buat?',v:'🪙',o:['Simpan sendiri','Serahkan kepada cikgu','Buang duit itu'],a:1},
+{q:'Nenek datang ke rumah. Apa kamu buat?',v:'👵',o:['Lari bermain','Buat tidak nampak','Beri salam kepada nenek'],a:2},
+{q:'Kamu mahu minta bantuan. Perkataan apa yang sopan?',v:'🙏',o:['Tolong','Cepatlah','Bagi'],a:0}]
 };
 /* ===== Bunyi sebenar (dijana dengan Web Audio) ===== */
 const A=()=>{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();return ac};
@@ -498,7 +575,7 @@ const SPKB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-
 const EMI={"👨":345,"🧑‍🌾":336,"🧑‍🏫":337,"🌦️":338,"🌥️":339,"🌬️":340,"🚿":341,"🥵":342,"🦌":343,"🪇":344,"😀": 137, "😢": 79, "😠": 5, "😡": 232, "😄": 138, "😊": 272, "😨": 108, "😲": 8, "🛝": 228, "😴": 269, "🎁": 330, "🎂": 30, "🧸": 300, "⛈️": 65, "😋": 103, "🏫": 260, "✈️": 2, "🏃": 222, "🥇": 0, "🚲": 27, "🐈": 51, "📖": 199, "🥰": 271, "💌": 170, "😳": 114, "💬": 282, "🤝": 143, "🎃": 154, "🧧": 245, "⛄": 275, "🎄": 59, "🏮": 247, "🪔": 86, "🌵": 46, "🌴": 206, "🏠": 149, "🌾": 264, "🪁": 161, "👗": 91, "👘": 159, "🥻": 258, "🍚": 72, "🥚": 96, "🥒": 80, "🎨": 7, "🥁": 93, "🧩": 236, "🌱": 263, "🐦": 29, "🖍️": 76, "🌳": 85, "🐠": 311, "🎒": 13, "🐶": 87, "🌧️": 66, "🧱": 39, "👟": 255, "🧒": 57, "💪": 113, "🏁": 54, "⚽": 277, "🤕": 104, "🏆": 310, "🌅": 295, "🍪": 73, "✏️": 211, "📱": 179, "🚶": 225, "🪙": 68, "👵": 196, "🙏": 116, "🧦": 278, "🧤": 129, "👒": 329, "🥄": 285, "🍴": 119, "🎈": 15, "👕": 297, "🐟": 111, "👖": 156, "🍎": 243, "⭐": 288, "🦒": 124, "🐁": 182, "🍉": 321, "🐇": 237, "🍽️": 120, "🔵": 33, "🚗": 9, "📎": 208, "✋": 241, "🟦": 34, "🥤": 81, "📕": 63, "🟨": 333, "👏": 62, "👣": 118, "👀": 102, "👂": 95, "👅": 305, "🌸": 55, "👃": 192, "🐄": 75, "🌻": 293, "🐔": 56, "🐓": 254, "🪨": 253, "🍃": 162, "🧲": 171, "🍌": 16, "🥛": 126, "🧽": 284, "☁️": 64, "☀️": 291, "🌈": 240, "☂️": 315, "🕶️": 294, "🧣": 259, "🧢": 28, "🔴": 244, "🟢": 135, "🍇": 132, "🌙": 77, "🔺": 249, "🟡": 332, "🐱": 52, "🐰": 238, "🟥": 248, "🟩": 136, "⬛": 31, "⬜": 324, "🍓": 290, "💥": 69, "🧁": 82, "🐤": 11, "🍬": 48, "🥭": 174, "💧": 92, "📦": 202, "🥀": 325, "🤔": 303, "🧍": 223, "🛌": 218, "🏊": 224, "🦘": 158, "🙆": 216, "👶": 10, "🤸": 214, "🦵": 164, "💦": 296, "🦶": 117, "🫖": 299, "🕳️": 146, "🍦": 279, "🏀": 19, "⛑️": 251, "🪥": 307, "🧹": 41, "🦷": 306, "🧼": 276, "🍫": 58, "🚽": 304, "💅": 188, "💇": 217, "🛁": 20, "🧺": 18, "👐": 200, "🚦": 316, "🦓": 335, "🔪": 160, "🔌": 97, "🙅": 215, "💊": 227, "➖": 178, "🪑": 53, "🎵": 184, "💃": 327, "🦩": 112, "📿": 233, "🪴": 231, "✂️": 261, "🤧": 274, "🗑️": 319, "🛏️": 24, "🍭": 168, "🍟": 122, "🧋": 42, "♻️": 242, "🤒": 106, "😷": 105, "🐍": 273, "🐢": 314, "🐆": 165, "💨": 84, "🌷": 313, "🐘": 98, "🚂": 167, "🐸": 123, "🎳": 37, "🥥": 67, "🥫": 49, "🧴": 169, "📰": 191, "🌊": 320, "🕋": 157, "🤲": 207, "👩": 326, "🩹": 1, "🤗": 151, "👊": 197, "👓": 127, "💡": 166, "🌺": 145, "🚰": 230, "🧃": 26, "🐜": 6, "🛍️": 266, "📚": 35, "👔": 190, "✨": 280, "🚪": 88, "🏘️": 150, "🎉": 210, "🏙️": 61, "⏰": 3, "🔔": 25, "🚑": 4, "🧨": 110, "🦆": 94, "🐐": 131, "🕰️": 175, "🦜": 209, "📜": 262, "🎤": 177, "🌤️": 292, "🐑": 100, "🐷": 226, "🐝": 147, "🚣": 221, "👧": 125, "🌲": 99, "🌿": 144, "👸": 235, "🍏": 133, "🚙": 286, "🚕": 298, "🍔": 141, "🐵": 180, "🍳": 74, "🏥": 148, "🏪": 70, "⚪": 323, "✍️": 331, "🦋": 45, "🚢": 265, "🛸": 115, "📄": 203, "🍂": 107, "🚌": 44, "🔍": 172, "🔨": 142, "🎶": 185, "🔇": 187, "🎀": 252, "🕺": 173, "👩‍⚕️": 328, "🩺": 289, "🧑‍🍳": 71, "🚒": 109, "🤴": 234, "👑": 78, "👴": 195, "😆": 139, "🎭": 212, "👮": 229, "🖌️": 205, "🎺": 312, "🎻": 317, "🎹": 183, "🎸": 140, "🐻": 23, "🖼️": 121, "👦": 38, "🧑": 213, "🐉": 90, "🎅": 257, "🍛": 83, "🪀": 334, "🫘": 22, "🎪": 60, "🏞️": 189, "⚖️": 14, "🔢": 153, "🚜": 308, "📊": 17, "📅": 47, "🌡️": 302, "📻": 239, "🔁": 250, "🏟️": 287, "🏖️": 21, "🧘": 219, "🥅": 130, "⚠️": 318, "🎯": 43, "🕸️": 283, "🕌": 181, "🧎": 220, "🕐": 198, "🤫": 268, "❤️": 246, "🌍": 128, "👁️": 101, "🔤": 152, "👆": 12, "🙂": 270, "📝": 176, "👋": 322, "📗": 134, "📘": 32, "📙": 201, "📓": 193, "📒": 163, "📔": 194, "📃": 204, "📐": 309, "🔭": 301, "🎼": 186, "🥕": 50, "🥦": 40, "🍩": 89, "🍰": 267, "🍾": 36, "🫙": 155, "🍶": 256, "🔊": 281},EMC=20,EMR=18;
 const SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('ms',{granularity:'grapheme'}):null;
 function pic(html){if(!SEG||html==null)return html;return String(html).split(/(<[^>]+>)/).map(part=>{if(part[0]==='<')return part;let o='';for(const {segment:g} of SEG.segment(part)){const i=EMI[g]??EMI[g.replace(/\uFE0F/g,'')];o+=i==null?g:`<i class="e3" role="img" aria-label="${g}" style="background-position:${-(i%EMC)*1.25}em ${-Math.floor(i/EMC)*1.25}em"></i>`}return o}).join('')}
-const VMAP={"SE 1.1.2|0":"🧒","SE 1.1.2|1":"👧","SE 1.1.2|2":"👦","SE 1.1.2|3":"🧑"};
+const VMAP={"SE 1.1.2|0":"🧒","SE 1.1.2|1":"👧","SE 1.1.2|2":"👦","SE 1.1.2|3":"🧑","SE 1.5.2|1":"🐉","SE 1.5.2|2":"🏠✨","SE 1.5.2|3":"🎅","SE 1.5.2|5":"🍛","SE 1.5.3|0":"🪀","SE 1.5.3|2":"🫘"};
 for(const k in VMAP){const [c,n]=k.split('|');const q=Q[c]&&Q[c][+n];if(q&&!q.v&&!q.s)q.v=SZ(VMAP[k],1.6)}
 /* ===== Gambar khas budaya Malaysia (SVG) dan pembetulan gambar soalan ===== */
 const ILL=(w,h,b,lbl,extra='')=>`<svg class="ill" viewBox="0 0 ${w} ${h}" width="${w*1.3}" height="${h*1.3}" role="img" aria-label="${lbl}">${b}</svg>${extra}`;
@@ -534,7 +611,19 @@ const KOMPANG=ILL(110,100,`<defs><radialGradient id="kp" cx=".45" cy=".4"><stop 
 <ellipse cx="55" cy="48" rx="40" ry="25" fill="url(#kp)" stroke="#a07c40" stroke-width="1.5"/>
 <g fill="#d8b46a">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*Math.PI/6;return `<circle cx="${(55+43*Math.cos(a)).toFixed(1)}" cy="${(52+27.5*Math.sin(a)).toFixed(1)}" r="1.8"/>`}).join('')}</g>
 <path d="M84 18q8 -8 16 -4M90 26q8 -6 14 0" stroke="#ff7a59" stroke-width="3" fill="none" stroke-linecap="round"/>`,'Kompang','<span hidden>Kompang</span>');
-const VFIX={};
+const VFIX={
+'SE 1.5.2|5':KETUPAT+SZ('🍛',1.4),
+'SE 1.5.2|8':FLAG,
+'SE 1.5.3|0':GASING,
+'SE 1.5.3|1':WAU,
+'SE 1.5.3|2':CONGKAK,
+'SE 1.5.3|4':SZ('👗🏮',1.6),
+'SE 1.5.3|8':KETUPAT+SZ('🌴',1.4),
+'SE 1.5.3|9':KOMPANG,
+'SE 1.2.2|0':SZ('🏫👩👧',1.5),
+'SE 1.5.2|6':SZ('👨👩👧👦',1.4),
+'SE 3.3.2|0':SZ('🧑‍🏫🌅',1.6)
+};
 for(const k in VFIX){const [c,i]=k.split('|'),q=Q[c]&&Q[c][+i];if(q)q.v=VFIX[k];else console.warn('VFIX',k)}
 const STAR=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffbe0b':'#d8d2e6'}" stroke="${on?'#e09b00':'#b9b2c9'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 const SK='dcp-skor';
@@ -572,7 +661,7 @@ function pek(k){return PEK[k]=PEK[k]||(async()=>{try{if(window.SUARA_MUAT)return
 function klip(b){if(!KLIP.has(b)){const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;KLIP.set(b,new Promise((y,n)=>{const p=A().decodeAudioData(u,y,n);if(p&&p.catch)p.catch(n)}));if(KLIP.size>80)KLIP.delete(KLIP.keys().next().value)}return KLIP.get(b)}
 function diam(){SN++;try{SRC&&SRC.stop()}catch(e){}SRC=null;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.opt.spk').forEach(b=>b.classList.remove('spk'))}
 async function baca(k,parts,en,paksa){diam();const n=SN;let bs=null;
- try{const p=await Promise.race([k==='umum'?Promise.all([pek(k)]).then(a=>Object.assign({},...a)):pek(k),new Promise(r=>setTimeout(()=>r({}),3000))]);if(parts.every(x=>p[x.t]))bs=await Promise.all(parts.map(x=>klip(p[x.t])))}catch(e){bs=null}
+ try{const p=await Promise.race([k==='umum'?Promise.all([pek(k),pek('umum-2')]).then(a=>Object.assign({},...a)):pek(k),new Promise(r=>setTimeout(()=>r({}),3000))]);if(parts.every(x=>p[x.t]))bs=await Promise.all(parts.map(x=>klip(p[x.t])))}catch(e){bs=null}
  if(n!==SN)return;
  if(!bs){if(paksa||(en?vEn:voice))sayList(parts,en);return}
  for(let i=0;i<bs.length;i++){const b=parts[i].b;if(b)b.classList.add('spk');
@@ -584,7 +673,7 @@ function tone(fs,d=.12,type='sine'){try{ac=ac||new AudioContext();fs.forEach((f,
 let cur=null,gm=null,T2;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(code,i,res){
- const list=Q[code];if(!list)return;pek(code);pek('umum');
+ const list=Q[code];if(!list)return;pek(code);pek('umum');pek('umum-2');
  const sv=i==null&&pos().p[code],ok=sv&&Array.isArray(sv.r)&&sv.r.length===list.length;if(ok){i=sv.i;res=sv.r}i=Math.min(i|0,list.length-1);
  const bb=B.find(b=>b.i.some(x=>x[0]===code)),act=bb.i.find(x=>x[0]===code);gm=null;
  cur={code,i,res:res||Array(list.length).fill(0),tries:0,b:bb.id};$('quiz').style.cssText=vars(bb);
@@ -626,7 +715,7 @@ function goNext(){clearTimeout(cur.ta);cur.i++;cur.i<Q[cur.code].length?ask():en
 function end(){
  const n=cur.res.filter(r=>r===1).length;saveBest(cur.code,n);dropPos(cur.code);cur.over=true;dots();
  const msg=n>=9?'Tahniah, cemerlang!':n>=6?'Syabas, bagus!':'Bagus, cuba lagi ya!';
- $('qbody').innerHTML=`<div class="end"><h3>${msg}</h3><div class="stars">${cur.res.map(r=>STAR(r===1)).join('')}</div><p>Kamu dapat ${n} bintang daripada ${cur.res.length}.</p>${(()=>{const bb=B.find(x=>x.id===cur.b),k=bb.i.findIndex(x=>x[0]===cur.code),j=k>>1,c=chest(cur.b,j);if(c.t.length<2)return '<div class="eb">';if(c.ok&&c.left)return `<p class="glk">Peti Hadiah ${j+1} sudah terbuka!</p><div class="eb"><button class="gbtn" data-g="${cur.b}" data-j="${j}">Buka peti hadiah</button>`;return `<p class="glk">Topik lain dan peti hadiah ada dalam versi penuh. Jika mahu versi penuh, hubungi <a href="mailto:pintarbelajar2027@gmail.com?subject=Versi%20penuh%20Dunia%20Ceria%20Prasekolah">pintarbelajar2027@gmail.com</a>.</p><div class="eb">`})()}<button id="again">Main lagi</button><button class="alt" id="qdone">Kembali</button></div></div>`;
+ $('qbody').innerHTML=`<div class="end"><h3>${msg}</h3><div class="stars">${cur.res.map(r=>STAR(r===1)).join('')}</div><p>Kamu dapat ${n} bintang daripada ${cur.res.length}.</p>${aimAll()?"":`<p class="glk">Semua topik percuma sudah siap! Jika mahu versi penuh, hubungi <a href="mailto:pintarbelajar2027@gmail.com?subject=Versi%20penuh%20Dunia%20Ceria%20Prasekolah">pintarbelajar2027@gmail.com</a>.</p>`}${(()=>{const bb=B.find(x=>x.id===cur.b),k=bb.i.findIndex(x=>x[0]===cur.code),j=k>>1,c=chest(cur.b,j);if(c.t.length<2)return '<div class="eb">';if(c.ok&&c.left)return `<p class="glk">Peti Hadiah ${j+1} sudah terbuka!</p><div class="eb"><button class="gbtn" data-g="${cur.b}" data-j="${j}">Buka peti hadiah</button>`;return `<p class="glk">${n>=9?'Bagus! Dapatkan 9 betul dalam topik pasangannya untuk buka peti hadiah.':'Dapatkan sekurang-kurangnya 9 betul untuk buka peti hadiah.'}</p><div class="eb">`})()}<button id="again">Main lagi</button><button class="alt" id="qdone">Kembali</button></div></div>`;
  tone([523,659,784,659,1047],.14);say(msg,'Kamu dapat '+n+' bintang.');cur.over=true;
 }
 function closeQ(){if(cur)clearTimeout(cur.ta);diam();clearTimeout(T2);stopG();cur=null;gm=null;$('quiz').hidden=true;document.body.style.overflow='';show()}
@@ -851,7 +940,7 @@ const vars=b=>`--c:${b.c};--d:${b.d};--l:${b.l};--d2:${b.d2}`;
 function grid(){const sc=best(),tot=Object.values(sc).reduce((a,v)=>a+v,0);$('tot').innerHTML=`${STAR(1)} ${tot} bintang`;
 $('grid').innerHTML=B.map((b,n)=>`<button class="card${b.id==='sosioemosi'?'':' kunci'}" data-id="${b.id}" style="${vars(b)}">
  <span class="num">${n+1}</span><h3>${b.t}</h3><span class="art">${art[b.a]}</span>
- <p><b class="tn">${TH[b.id].n}</b>${b.s}</p><span class="foot"><span class="pills"><span class="pill">${b.id==='sosioemosi'?'1 topik percuma':'🔒 Versi penuh'}</span>${b.i.some(x=>Q[x[0]])?`<span class="pill">${STAR(1)} ${b.i.reduce((a,x)=>a+(sc[x[0]]||0),0)} / ${b.i.filter(x=>Q[x[0]]).length*10}</span>`:''}</span><span class="go">${arrow}</span></span></button>`).join('');
+ <p><b class="tn">${TH[b.id].n}</b>${b.s}</p><span class="foot"><span class="pills"><span class="pill">${b.id==='sosioemosi'?'8 topik percuma':'🔒 Versi penuh'}</span>${b.i.some(x=>Q[x[0]])?`<span class="pill">${STAR(1)} ${b.i.reduce((a,x)=>a+(sc[x[0]]||0),0)} / ${b.i.filter(x=>Q[x[0]]).length*10}</span>`:''}</span><span class="go">${arrow}</span></span></button>`).join('');
  const a=aimAll(),c=a&&$('grid').querySelector(`[data-id="${a.b.id}"]`);
  $('mula').innerHTML=a?`<button class="go2" data-go="${a.x[0]}"><span class="f">${FACE}</span><span class="tx"><b>${AT[a.m]}: ${a.x[1]}</b><span>${a.b.t}${a.m==='sambung'?`, soalan ${a.i+1} daripada ${Q[a.x[0]].length}`:''}</span></span><span class="bt">${arrow}</span></button>`:'';
  if(c){c.classList.add('tuju');c.insertAdjacentHTML('afterbegin',`<span class="tg">${AT[a.m]}</span>`)}}
@@ -864,7 +953,7 @@ function show(){
  $('dt').textContent=b.t;$('dd').textContent=b.s+'. Pilih satu aktiviti untuk mula.';
  $('dart').innerHTML=art[b.a].replace('<svg','<svg class="art"');
  const sc=best(),am=aim(b),P=pos().p;
- $('gslot').innerHTML=`<div class="gbox"><span class="gic">${CHEST(1)}</span><div><h3>Peti hadiah</h3><p>Peti hadiah dan permainan ada dalam versi penuh.</p></div></div>`;
+ $('gslot').innerHTML=`<div class="gbox"><span class="gic">${CHEST(1)}</span><div><h3>Peti hadiah</h3><p>Dapatkan sekurang-kurangnya <b>9 betul</b> di setiap dua ${TH[b.id].u} untuk buka peti hadiah dan main permainan! Setiap peti boleh dimain ${MAXT} kali.</p></div></div>`;
  $('mapslot').innerHTML=mapHTML(b);mapRO.disconnect();mapRO.observe($('map'));placeNodes();
  $('acts').innerHTML=b.i.map((x,n)=>`<article class="act${am&&am.x===x?' tuju':''}"><div class="row"><span class="ico">${n+1}</span><div><div class="code">${x[0]} &middot; ${TH[b.id].it[n][0]}</div><h3>${x[1]}</h3>${Q[x[0]]?(sc[x[0]]!=null?`<span class="best">${STAR(1)} ${sc[x[0]]}/10</span>`:'<span class="ready">10 latihan sedia</span>'):''}</div></div><p>${x[2]}</p>${Q[x[0]]?`<button class="play" data-t="${x[1]}" data-c="${x[0]}"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>${P[x[0]]?'Sambung soalan '+(P[x[0]].i+1):'Main'}</button>`:'<span class="ready">🔒 Versi penuh</span>'}</article>`).join('');
  scrollTo(0,0);
